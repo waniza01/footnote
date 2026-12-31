@@ -13,6 +13,9 @@ dependencies = [
 [dependency-groups]
 dev = ["httpx>=0.29", "pytest>=9.2", "ruff>=0.17", "uvicorn>=0.58"]
 
+[tool.setuptools.packages.find]
+include = ["app*"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
