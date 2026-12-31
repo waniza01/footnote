@@ -3,7 +3,7 @@ from typing import Self
 from pydantic import BaseModel
 
 from app.core.config import Settings
-from app.llm.base import LanguageModel, Prompt
+from app.llm.base import LanguageModel, Prompt, Reply
 
 
 class FakeLanguageModel(LanguageModel):
@@ -15,7 +15,7 @@ class FakeLanguageModel(LanguageModel):
     def from_settings(cls, settings: Settings) -> Self:
         raise NotImplementedError
 
-    async def _request[T: BaseModel](self, prompt: Prompt, response_type: type[T]) -> T:
+    async def _request(self, prompt: Prompt, response_type: type[Reply]) -> Reply:
         self.prompts.append(prompt)
         if isinstance(self.reply, Exception):
             raise self.reply

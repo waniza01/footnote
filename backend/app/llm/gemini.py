@@ -2,10 +2,9 @@ from typing import Self
 
 from google import genai
 from google.genai import types
-from pydantic import BaseModel
 
 from app.core.config import Settings
-from app.llm.base import LanguageModel, Prompt, require_key
+from app.llm.base import LanguageModel, Prompt, Reply, require_key
 
 
 class GeminiModel(LanguageModel):
@@ -25,7 +24,7 @@ class GeminiModel(LanguageModel):
         )
         return cls(client, settings.gemini_model, settings.llm_max_output_tokens)
 
-    async def _request[T: BaseModel](self, prompt: Prompt, response_type: type[T]) -> T:
+    async def _request(self, prompt: Prompt, response_type: type[Reply]) -> Reply:
         interaction = await self._client.aio.interactions.create(
             model=self._model,
             system_instruction=prompt.instructions,

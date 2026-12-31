@@ -46,20 +46,20 @@ vercel.json               Deploys both parts as one project
 
 ## Run it on your computer
 
-You need Node.js 22 (20.19 also works) and Python 3.12 or newer. The commands below are for Windows PowerShell.
+You need Node.js 22 (20.19 also works) and Python 3.11 or newer. The commands below are for Windows PowerShell.
 
 Start the API:
 
 ```powershell
 cd backend
-py -3.12 -m venv .venv
+py -m venv .venv
 .venv\Scripts\python -m pip install --upgrade pip
 .venv\Scripts\python -m pip install -e . --group dev
 Copy-Item .env.example .env
 .venv\Scripts\python -m uvicorn app.main:app --reload --port 8010
 ```
 
-If Windows says it can't find Python 3.12, run `py --list` and use the name it shows, for example `py -V:Astral/CPython3.12 -m venv .venv`. Keep the project in a folder with a short path, such as `C:\footnote`, because Windows limits how long paths can be.
+Keep the project in a folder with a short path, such as `C:\footnote`, because Windows limits how long paths can be.
 
 Before the last command, open `backend/.env` and paste a free key from [Google AI Studio](https://aistudio.google.com/apikey) after `GEMINI_API_KEY=`.
 

@@ -1,10 +1,9 @@
 from typing import Self
 
 from anthropic import AsyncAnthropic
-from pydantic import BaseModel
 
 from app.core.config import Settings
-from app.llm.base import LanguageModel, Prompt, require_key
+from app.llm.base import LanguageModel, Prompt, Reply, require_key
 
 
 class ClaudeModel(LanguageModel):
@@ -22,7 +21,7 @@ class ClaudeModel(LanguageModel):
         )
         return cls(client, settings.claude_model, settings.llm_max_output_tokens)
 
-    async def _request[T: BaseModel](self, prompt: Prompt, response_type: type[T]) -> T:
+    async def _request(self, prompt: Prompt, response_type: type[Reply]) -> Reply:
         response = await self._client.messages.parse(
             model=self._model,
             max_tokens=self._max_output_tokens,

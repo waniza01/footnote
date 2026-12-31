@@ -1,7 +1,7 @@
 import logging
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from typing import Self
+from typing import Self, TypeVar
 
 from pydantic import BaseModel, SecretStr
 
@@ -14,6 +14,8 @@ from app.core.errors import (
 )
 
 logger = logging.getLogger(__name__)
+
+Reply = TypeVar("Reply", bound=BaseModel)
 
 ERRORS_BY_STATUS: dict[int, type[AppError]] = {
     401: ServiceNotConfiguredError,
@@ -34,9 +36,9 @@ class LanguageModel(ABC):
     def from_settings(cls, settings: Settings) -> Self: ...
 
     @abstractmethod
-    async def _request[T: BaseModel](self, prompt: Prompt, response_type: type[T]) -> T: ...
+    async def _request(self, prompt: Prompt, response_type: type[Reply]) -> Reply: ...
 
-    async def generate[T: BaseModel](self, prompt: Prompt, response_type: type[T]) -> T:
+    async def generate(self, prompt: Prompt, response_type: type[Reply]) -> Reply:
         try:
             return await self._request(prompt, response_type)
         except Exception as error:
