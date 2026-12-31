@@ -59,6 +59,8 @@ Copy-Item .env.example .env
 .venv\Scripts\python -m uvicorn app.main:app --reload --port 8010
 ```
 
+If Windows says it can't find Python 3.12, run `py --list` and use the name it shows, for example `py -V:Astral/CPython3.12 -m venv .venv`. Keep the project in a folder with a short path, such as `C:\footnote`, because Windows limits how long paths can be.
+
 Before the last command, open `backend/.env` and paste a free key from [Google AI Studio](https://aistudio.google.com/apikey) after `GEMINI_API_KEY=`.
 
 Start the website in a second terminal:
