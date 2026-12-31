@@ -49,6 +49,7 @@ function BlockView({ block, activeSource, sources }: BlockViewProps) {
   const highlights = sources.map((source) => ({ ...source, isActive: source === activeSource }));
   return (
     <Tag
+      dir="auto"
       className={
         block.kind === "heading"
           ? "mb-5 text-[31px] leading-tight font-semibold tracking-tight not-first:mt-8"

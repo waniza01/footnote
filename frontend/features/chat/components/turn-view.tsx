@@ -19,7 +19,10 @@ type TurnViewProps = TurnActions & {
 export function TurnView({ turn, ...props }: TurnViewProps) {
   return (
     <article className="flex animate-rise flex-col gap-4">
-      <h2 className="max-w-[84%] self-end rounded-[20px] rounded-br-md bg-mint px-5 py-3 text-[17px] wrap-anywhere">
+      <h2
+        dir="auto"
+        className="max-w-[84%] self-end rounded-[20px] rounded-br-md bg-mint px-5 py-3 text-[17px] wrap-anywhere"
+      >
         {turn.question}
       </h2>
       <TurnResultView result={turn.result} turn={turn} {...props} />

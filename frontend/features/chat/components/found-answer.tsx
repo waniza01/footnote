@@ -21,7 +21,7 @@ export function FoundAnswer({ answer, documents, activeSource, onOpenSource }: F
 
   return (
     <>
-      <p className="text-xl leading-relaxed text-pretty">
+      <p dir="auto" className="text-xl leading-relaxed text-pretty">
         {statements.map(({ text, sourceNumber }, index) => (
           <span key={index}>
             {text}
@@ -29,7 +29,7 @@ export function FoundAnswer({ answer, documents, activeSource, onOpenSource }: F
               type="button"
               onClick={() => onOpenSource(sources[sourceNumber - 1], sources)}
               aria-label={`Show source ${sourceNumber}, ${describePlace(sourceNumber - 1)}`}
-              className="pressable mr-0.5 ml-1 rounded-full align-[2px]"
+              className="pressable ms-1 me-0.5 rounded-full align-[2px]"
             >
               <NumberBadge>{sourceNumber}</NumberBadge>
             </button>{" "}

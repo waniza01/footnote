@@ -37,7 +37,7 @@ export function MissingAnswer({ closest, documents, onOpenSource }: MissingAnswe
           <span className="text-[15px] font-semibold text-muted">
             Closest match, {place.document.unit.toLowerCase()} {place.pageIndex + 1}
           </span>
-          <span className="line-clamp-3 wrap-anywhere">{closest.quote}</span>
+          <span dir="auto" className="line-clamp-3 wrap-anywhere">{closest.quote}</span>
         </button>
       )}
     </div>

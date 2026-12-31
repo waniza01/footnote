@@ -25,7 +25,7 @@ export function SourceCard({ number, place, fileName, quote, isActive, onSelect 
         <NumberBadge>{number}</NumberBadge>
         {place}
       </span>
-      <span className="line-clamp-5 wrap-anywhere text-body">{quote}</span>
+      <span dir="auto" className="line-clamp-5 wrap-anywhere text-body">{quote}</span>
       {fileName && <span className="text-sm wrap-anywhere text-muted">{fileName}</span>}
     </button>
   );
