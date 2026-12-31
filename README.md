@@ -46,7 +46,7 @@ vercel.json               Deploys both parts as one project
 
 ## Run it on your computer
 
-You need Node.js 20.19 or newer and Python 3.12 or newer. The commands below are for Windows PowerShell.
+You need Node.js 22 (20.19 also works) and Python 3.12 or newer. The commands below are for Windows PowerShell.
 
 Start the API:
 
